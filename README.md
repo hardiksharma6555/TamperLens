@@ -14,7 +14,8 @@ call forensic tools (three of them introduced in the paper: Cross-Field
 Checksum Inference, Guilloché-Flow Consistency and Template Coherence), and
 outputs a verdict with grounding boxes. The pipeline can also run without the
 VLM, in a deterministic mode where the tools alone produce the verdict and
-boxes.
+boxes. The deterministic mode is a diagnostic, tools-only baseline; it is not
+the model evaluated in the paper.
 
 **Trained weights are not included in this repository.**
 
@@ -122,15 +123,15 @@ evidence block in the prompt.
    override them from the environment):
 
    ```bash
-   GPUS=0,1,2,3,4,5,6,7 OUTPUT_DIR=outputs/headline_qwen3vl bash train_headline.sh
+   GPUS=0,1,2,3,4,5,6,7 OUTPUT_DIR="$PWD/outputs/headline_qwen3vl" bash train_headline.sh
    ```
 
-4. Evaluate. `eval_joint_cot.py` builds the evidence block (text-line
+4. Evaluate (image-level detection metrics). `eval_joint_cot.py` builds the evidence block (text-line
    proposer + per-region ELA/SRM) and the FantasyID OCR text from each test
    image; install EasyOCR for the OCR text.
 
    ```bash
-   export TAMPERLENS_CHECKPOINT=outputs/headline_qwen3vl
+   export TAMPERLENS_CHECKPOINT="$PWD/outputs/headline_qwen3vl"
    python eval_joint_cot.py --ostf-only --out-dir outputs/eval_ostf
    python eval_joint_cot.py --fid-only  --out-dir outputs/eval_fid
    ```
@@ -147,7 +148,8 @@ evidence block in the prompt.
    python bmvc_v4/fair_bench/build_canonical_split.py      # -> data/splits/canonical_{train,val,test}.jsonl
    ```
 
-2. Optional: fit the Template Coherence prior on the training split (without
+2. Optional: fit the Template Coherence prior on the annotated field regions
+   of the training split (without
    it the deterministic mode skips that tool and says so in each record):
 
    ```bash

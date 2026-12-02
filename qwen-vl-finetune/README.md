@@ -1,10 +1,11 @@
 # qwen-vl-finetune (training framework)
 
 The headline model is trained with the `qwen-vl-finetune` framework from the
-official Qwen vision-language repositories (check its license). Its `qwenvl/`
-package (`qwenvl/train/train_qwen.py`, `qwenvl/data/data_qwen.py`,
-`qwenvl/data/__init__.py`, ...) and `scripts/zero3.json` are **not included
-in this repository**. Use a version that supports Qwen3-VL.
+official Qwen3-VL repository, https://github.com/QwenLM/Qwen3-VL (folder
+`qwen-vl-finetune/`; check its license). Its `qwenvl/` package (including
+`qwenvl/train/train_qwen.py` and the dataset registry in
+`qwenvl/data/__init__.py`) and `scripts/zero3.json` are **not included in this
+repository**.
 
 Setup:
 

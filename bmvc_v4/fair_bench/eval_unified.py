@@ -198,6 +198,7 @@ def main():
             gt_by_id[r["image_id"]] = r
 
     n = 0
+    n_error_rows = 0
     cls_confusion = defaultdict(int)
     per_dataset = defaultdict(
         lambda: {
@@ -239,6 +240,9 @@ def main():
             iid = p.get("image_id")
             gt = gt_by_id.get(iid)
             if gt is None:
+                continue
+            if p.get("status") == "error":
+                n_error_rows += 1
                 continue
             n += 1
             gt_label = gt["label"]
@@ -423,6 +427,8 @@ def main():
     with open(args.out, "w") as f:
         json.dump(out, f, indent=2)
     print(f"[eval_unified] wrote {args.out}")
+    if n_error_rows:
+        print(f"  WARNING: skipped {n_error_rows} prediction rows with status=error")
     print(f"  n={n}  cls.avg_f1={cls_block['avg_f1']:.4f}  "
           f"loc.f1@0.5={loc_block['per_region']['f1_at_0.5']:.4f}  "
           f"loc.mIoU={loc_block['per_region']['miou']:.4f}")

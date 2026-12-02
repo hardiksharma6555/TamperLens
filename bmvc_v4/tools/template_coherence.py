@@ -13,7 +13,7 @@ priors on:
 
 A forger working from a stolen template can only respect these priors
 APPROXIMATELY. We learn per-(template, field_type) Gaussian priors from
-the bonafide training cards and at test time output a Mahalanobis
+the annotated field regions of the training split and at test time output a Mahalanobis
 distance per candidate region. Large distance = the region is in an
 unexpected place / size / shape for its claimed field_type on this
 template → forgery candidate.
