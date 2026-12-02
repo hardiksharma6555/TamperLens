@@ -1,0 +1,15 @@
+/data/
+/outputs/
+/artifacts/
+checkpoints/
+output_*/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.log
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

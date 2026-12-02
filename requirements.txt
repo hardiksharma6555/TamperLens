@@ -1,0 +1,26 @@
+# Python >= 3.10.
+# Core (deterministic CPU pipeline, evidence features, evaluation)
+numpy
+scipy
+opencv-python-headless<5   # 4.x keeps the Haar CascadeClassifier
+pillow
+scikit-learn
+tqdm
+jsonschema
+
+# Vision-language model inference and training
+torch>=2.4
+torchvision
+transformers            # needs a release with transformers.models.qwen3_vl (Qwen3-VL)
+accelerate              # device_map="auto"
+peft
+qwen-vl-utils
+deepspeed               # headline full fine-tune (ZeRO-3), see train_headline.sh
+
+# Optional tool back-ends (each tool degrades gracefully when missing)
+easyocr                 # OCR for the region proposer and eval prompts
+mediapipe               # face detector in the proposer (OpenCV Haar fallback)
+insightface             # ArcFace face-identity tool
+timm                    # DINOv3 backbones (suspicion RPN / ranking tools)
+pytesseract             # alternative OCR back-end for bmvc_v4/tools/ocr.py
+paddleocr               # alternative OCR back-end for extract_ocr_cache.py

@@ -1,0 +1,7 @@
+# Minimal set for the deterministic (no-VLM) TamperLens pipeline on CPU.
+numpy
+scipy
+opencv-python-headless<5   # 4.x keeps the Haar CascadeClassifier
+pillow
+scikit-learn
+jsonschema
