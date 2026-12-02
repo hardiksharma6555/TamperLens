@@ -446,10 +446,7 @@ def evaluate_ostf(
             gt = "manipulated" if rec["is_tampered"] else "pristine"
 
             if not os.path.isfile(full_img_path):
-                predictions.append("manipulated")
-                ground_truths.append(gt)
-                methods.append(rec["method"])
-                raw_outputs.append(f"ERROR: Image not found: {full_img_path}")
+                print(f"WARNING: image not found, skipped: {full_img_path}")
                 continue
 
             evidence = compute_evidence(full_img_path) if use_evidence else None
@@ -507,10 +504,7 @@ def evaluate_fid(
             gt = "tampered" if rec["is_attack"] else "bonafide"
 
             if not os.path.isfile(full_img_path):
-                predictions.append("tampered")
-                ground_truths.append(gt)
-                attack_types.append(rec["attack_type"])
-                raw_outputs.append(f"ERROR: Image not found: {full_img_path}")
+                print(f"WARNING: image not found, skipped: {full_img_path}")
                 continue
 
             # OCR text and forensic evidence, both from the test image
